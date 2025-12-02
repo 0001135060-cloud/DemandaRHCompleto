@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de RH - Login</title>
+                 <link rel="stylesheet" href="assets/css/style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-users"></i>
+                <h1>Sistema de RH</h1>
+            </div>
+            <p class="subtitle">Gerenciamento de Funcionários, Holerite e Rescisão</p>
+        </header>
+
+        <main class="login-container">
+            <div class="login-card">
+                <h2><i class="fas fa-sign-in-alt"></i> Acesso ao Sistema</h2>
+                <p class="login-description">Selecione o tipo de usuário e faça login para acessar o sistema</p>
+                
+                <div class="user-type-selector">
+                    <button id="gerente-btn" class="user-type-btn active">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Gerente</span>
+                    </button>
+                    <button id="funcionario-btn" class="user-type-btn">
+                        <i class="fas fa-user"></i>
+                        <span>Funcionário</span>
+                    </button>
+                </div>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username"><i class="fas fa-user"></i> Usuário</label>
+                        <input type="text" id="username" placeholder="Digite seu usuário" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> Senha</label>
+                        <input type="password" id="password" placeholder="Digite sua senha" required>
+                    </div>
+                    
+                    <div class="form-group" id="codigo-group" style="display: none;">
+                        <label for="employee-code"><i class="fas fa-id-card"></i> Código do Funcionário</label>
+                        <input type="text" id="employee-code" placeholder="Digite seu código">
+                    </div>
+                    
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Entrar no Sistema
+                    </button>
+                </form>
+                
+                <div class="login-info">
+                    <p><strong>Credenciais de teste:</strong></p>
+                    <p><strong>Gerente:</strong> usuário: admin | senha: admin123</p>
+                    <p><strong>Funcionário:</strong> usuário: func | senha: func123 | código: 1001</p>
+                </div>
+            </div>
+            
+            <div class="features">
+                <h3>Funcionalidades do Sistema</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-user-plus"></i>
+                        <h4>Cadastro de Colaboradores</h4>
+                        <p>Gerentes podem cadastrar novos funcionários no sistema.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <h4>Geração de Holerite</h4>
+                        <p>Gerentes podem gerar holerites para os funcionários.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-file-contract"></i>
+                        <h4>Rescisão Trabalhista</h4>
+                        <p>Sistema completo para cálculo e emissão de rescisões.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-user-edit"></i>
+                        <h4>Consulta e Atualização</h4>
+                        <p>Funcionários podem consultar e atualizar seus dados.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p>Sistema de RH &copy; 2025 - Todos os direitos reservados</p>
+            <p>Desenvolvido para gerenciamento de funcionários, folha de pagamento e rescisão trabalhista</p>
+        </footer>
+    </div>
+    <script src="assets/js/script.js"></script>
+
+</body>
+</html>

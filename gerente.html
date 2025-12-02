@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de RH - Área do Gerente</title>
+             <link rel="stylesheet" href="assets/css/style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-user-tie"></i>
+                <div>
+                    <h1>Área do Gerente</h1>
+                    <p class="subtitle">Cadastro de funcionários e geração de holerites</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <span id="current-user">Usuário: Admin</span>
+                <button id="logout-btn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </header>
+
+        <nav class="main-nav">
+            <button class="nav-btn active" data-section="cadastro">
+                <i class="fas fa-user-plus"></i> Cadastrar Funcionário
+            </button>
+            <button class="nav-btn" data-section="funcionarios">
+                <i class="fas fa-users"></i> Gerenciar Funcionários
+            </button>
+            <button class="nav-btn" data-section="holerite">
+                <i class="fas fa-file-invoice-dollar"></i> Gerar Holerite
+            </button>
+            <button class="nav-btn" data-section="rescisao">
+                <i class="fas fa-file-contract"></i> Rescisão Trabalhista
+            </button>
+        </nav>
+
+        <main class="main-content">
+            <!-- Seção Cadastro de Funcionário -->
+            <section id="cadastro" class="content-section active">
+                <h2><i class="fas fa-user-plus"></i> Cadastro de Novo Funcionário</h2>
+                <p>Preencha os dados abaixo para cadastrar um novo funcionário no sistema.</p>
+                
+                <form id="employee-form" class="form-card">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="codigo"><i class="fas fa-hashtag"></i> Código</label>
+                            <input type="text" id="codigo" placeholder="Código único" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nome"><i class="fas fa-user"></i> Nome Completo</label>
+                            <input type="text" id="nome" placeholder="Nome do funcionário" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nascimento"><i class="fas fa-birthday-cake"></i> Data de Nascimento</label>
+                            <input type="date" id="nascimento" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefone"><i class="fas fa-phone"></i> Telefone</label>
+                            <input type="tel" id="telefone" placeholder="(11) 99999-9999" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="endereco"><i class="fas fa-map-marker-alt"></i> Endereço Completo</label>
+                        <input type="text" id="endereco" placeholder="Rua, número, bairro, cidade" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cargo"><i class="fas fa-briefcase"></i> Cargo</label>
+                            <input type="text" id="cargo" placeholder="Cargo do funcionário" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="salario"><i class="fas fa-money-bill-wave"></i> Salário Base (R$)</label>
+                            <input type="number" id="salario" placeholder="5000.00" step="0.01" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="data-admissao"><i class="fas fa-calendar-plus"></i> Data de Admissão</label>
+                            <input type="date" id="data-admissao" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="departamento"><i class="fas fa-building"></i> Departamento</label>
+                            <select id="departamento" required>
+                                <option value="">Selecione...</option>
+                                <option value="TI">Tecnologia da Informação</option>
+                                <option value="RH">Recursos Humanos</option>
+                                <option value="Vendas">Vendas</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Financeiro">Financeiro</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> Cadastrar Funcionário
+                        </button>
+                        <button type="reset" class="btn-secondary">
+                            <i class="fas fa-eraser"></i> Limpar Formulário
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="message-card" id="cadastro-message" style="display: none;">
+                    <!-- Mensagens de sucesso/erro aparecerão aqui -->
+                </div>
+            </section>
+
+            <!-- Seção Gerenciar Funcionários -->
+            <section id="funcionarios" class="content-section">
+                <h2><i class="fas fa-users"></i> Funcionários Cadastrados</h2>
+                <p>Lista de todos os funcionários cadastrados no sistema. Clique em um funcionário para ver detalhes.</p>
+                
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-employee" placeholder="Buscar funcionário por nome, código ou cargo...">
+                </div>
+                
+                <div class="table-container">
+                    <table id="employees-table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nome</th>
+                                <th>Cargo</th>
+                                <th>Departamento</th>
+                                <th>Telefone</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employees-table-body">
+                            <!-- Os dados dos funcionários serão inseridos aqui via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="employee-details-card" id="employee-details" style="display: none;">
+                    <!-- Detalhes do funcionário aparecerão aqui -->
+                </div>
+            </section>
+
+            <!-- Seção Gerar Holerite -->
+            <section id="holerite" class="content-section">
+                <h2><i class="fas fa-file-invoice-dollar"></i> Gerar Holerite de Pagamento</h2>
+                <p>Selecione um funcionário e o mês/ano para gerar o holerite.</p>
+                
+                <div class="form-card">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="employee-select"><i class="fas fa-user"></i> Funcionário</label>
+                            <select id="employee-select">
+                                <option value="">Selecione um funcionário...</option>
+                                <!-- Opções serão preenchidas via JavaScript -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="month-select"><i class="fas fa-calendar-alt"></i> Mês/Ano</label>
+                            <input type="month" id="month-select" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hours-worked"><i class="fas fa-clock"></i> Horas Trabalhadas</label>
+                            <input type="number" id="hours-worked" placeholder="160" min="0" step="0.5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="overtime"><i class="fas fa-clock"></i> Horas Extras</label>
+                            <input type="number" id="overtime" placeholder="10" min="0" step="0.5">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bonus"><i class="fas fa-gift"></i> Bônus (R$)</label>
+                            <input type="number" id="bonus" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="discounts"><i class="fas fa-minus-circle"></i> Descontos (R$)</label>
+                            <input type="number" id="discounts" placeholder="0.00" step="0.01">
+                        </div>
+                    </div>
+                    
+                    <button id="generate-payslip-btn" class="btn-primary">
+                        <i class="fas fa-file-invoice"></i> Gerar Holerite
+                    </button>
+                </div>
+                
+                <div id="payslip-result" class="payslip-card" style="display: none;">
+                    <!-- Holerite gerado aparecerá aqui -->
+                </div>
+            </section>
+
+            <!-- Seção Rescisão Trabalhista -->
+            <section id="rescisao" class="content-section">
+                <h2><i class="fas fa-file-contract"></i> Rescisão Trabalhista</h2>
+                <p>Calcule a rescisão trabalhista de um funcionário.</p>
+                
+                <div class="form-card">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="employee-rescisao"><i class="fas fa-user"></i> Funcionário</label>
+                            <select id="employee-rescisao">
+                                <option value="">Selecione um funcionário...</option>
+                                <!-- Opções serão preenchidas via JavaScript -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="rescisao-date"><i class="fas fa-calendar-times"></i> Data da Rescisão</label>
+                            <input type="date" id="rescisao-date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="rescisao-type"><i class="fas fa-balance-scale"></i> Tipo de Rescisão</label>
+                            <select id="rescisao-type">
+                                <option value="demissao_sem_justa_causa">Demissão sem justa causa</option>
+                                <option value="demissao_com_justa_causa">Demissão por justa causa</option>
+                                <option value="pedido_demissao">Pedido de demissão</option>
+                                <option value="termino_contrato">Término de contrato</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ferias_vencidas"><i class="fas fa-umbrella-beach"></i> Férias Vencidas</label>
+                            <select id="ferias_vencidas">
+                                <option value="0">Não</option>
+                                <option value="1">Sim</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button id="calculate-rescisao-btn" class="btn-primary">
+                        <i class="fas fa-calculator"></i> Calcular Rescisão
+                    </button>
+                </div>
+                
+                <div id="rescisao-result" class="rescisao-card" style="display: none;">
+                    <!-- Resultado da rescisão aparecerá aqui -->
+                </div>
+            </section>
+        </main>
+        
+        <footer class="footer">
+            <p>Sistema de RH - Área do Gerente &copy; 2025</p>
+            <p>Cadastro de funcionários, geração de holerites e cálculo de rescisão trabalhista</p>
+        </footer>
+    </div>
+    <script src="assets/js/script.js"></script>
+
+</body>
+</html>
